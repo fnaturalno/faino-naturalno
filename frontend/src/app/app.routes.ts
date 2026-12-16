@@ -49,6 +49,11 @@ const storefrontChildren: Routes = [
       import('./pages/catalog/catalog.component').then((module) => module.CatalogComponent),
   },
   {
+    path: 'catalog/page/:page',
+    loadComponent: () =>
+      import('./pages/catalog/catalog.component').then((module) => module.CatalogComponent),
+  },
+  {
     path: 'catalog/:slug',
     loadComponent: () =>
       import('./pages/product/product.component').then((module) => module.ProductComponent),

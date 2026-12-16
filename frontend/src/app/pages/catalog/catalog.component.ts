@@ -53,12 +53,20 @@ export class CatalogComponent {
   @ViewChild('mobileFilterButton') private mobileFilterButton?: ElementRef<HTMLButtonElement>;
   private readonly loadMoreSentinel = viewChild<ElementRef<HTMLElement>>('loadMoreSentinel');
 
+  protected pagePath(page: number): string {
+    return page > 1 ? 'catalog/page/' + page : 'catalog';
+  }
+
+  protected pageHref(page: number): string {
+    return '/' + this.locale.lang() + '/' + this.pagePath(page);
+  }
+
   constructor() {
     effect(() => {
       this.locale.lang();
       const isHome = this.route.snapshot.routeConfig?.path === '';
       this.seo.setAlternates(
-        isHome ? '' : 'catalog',
+        isHome ? '' : this.pagePath(this.store.routePage()),
         this.i18n.translate(isHome ? 'brand' : 'catalog.title'),
       );
     });

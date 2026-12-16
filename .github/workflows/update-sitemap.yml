@@ -24,13 +24,15 @@ jobs:
         with:
           node-version: lts/*
 
+      - run: npm ci --prefix frontend --no-audit --no-fund
+
       - name: Fetch and validate sitemap
         run: node scripts/update-sitemap.mjs
 
       - name: Commit sitemap if changed
         run: |
-          git add -- frontend/public/sitemap.xml
-          if git diff --cached --quiet -- frontend/public/sitemap.xml; then
+          git add -- frontend/public/sitemap*.xml
+          if git diff --cached --quiet -- frontend/public/sitemap*.xml; then
             echo "No sitemap changes."
             exit 0
           fi

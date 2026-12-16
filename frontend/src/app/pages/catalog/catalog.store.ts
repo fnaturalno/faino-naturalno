@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import {
   catchError,
+  combineLatest,
   debounceTime,
   EMPTY,
   map,
@@ -99,7 +100,7 @@ export class CatalogStore {
       }
       untracked(() => {
         this.loadCategories();
-        this.reload({ ...this.filtersState(), page: 1 });
+        this.reload({ ...this.filtersState(), page: this.routePage() });
       });
     });
   }
@@ -143,7 +144,7 @@ export class CatalogStore {
   }
 
   retry(): void {
-    this.reload({ ...this.filtersState(), page: 1 });
+    this.reload({ ...this.filtersState(), page: this.routePage() });
   }
 
   preview(filters: CatalogFilters): void {
@@ -164,10 +165,15 @@ export class CatalogStore {
     this.loadRequests.next({ filters, append: false });
   }
 
+  readonly routePage = signal(1);
+
   private bindUrl(): void {
-    this.route.queryParamMap
+    combineLatest([this.route.queryParamMap, this.route.paramMap])
       .pipe(
-        map((params) => {
+        map(([params, path]) => {
+          const rawPage = path.get('page');
+          const page = rawPage && /^[1-9]\d{0,8}$/.test(rawPage) ? Number(rawPage) : 1;
+          this.routePage.set(page);
           const categories = (params.get('category') ?? '')
             .split(',')
             .map((value) => value.trim())
@@ -187,9 +193,10 @@ export class CatalogStore {
             minPrice,
             maxPrice,
             sortBy,
-            page: 1,
+            page,
           };
           const requiresNormalization =
+            (rawPage !== null && page === 1) ||
             (params.has('sortBy') &&
               (!requestedSort || !SORTS.has(requestedSort) || sortBy === 'popular')) ||
             params.has('page') ||
@@ -329,7 +336,10 @@ export class CatalogStore {
   }
 
   private navigate(filters: CatalogFilters, replaceUrl = false): void {
-    void this.router.navigate([], {
+    const commands = this.route.snapshot.paramMap.has('page') && filters.page === 1
+      ? ['/', this.locale.lang(), 'catalog']
+      : [];
+    void this.router.navigate(commands, {
       relativeTo: this.route,
       queryParams: {
         category: filters.categories.length ? filters.categories.join(',') : null,

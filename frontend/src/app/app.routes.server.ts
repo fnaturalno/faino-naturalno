@@ -16,6 +16,7 @@ export const serverRoutes: ServerRoute[] = [
   // Server-rendered public storefront
   { path: ':lang', renderMode: RenderMode.Server },
   { path: ':lang/catalog', renderMode: RenderMode.Server },
+  { path: ':lang/catalog/page/:page', renderMode: RenderMode.Server },
   { path: ':lang/catalog/:slug', renderMode: RenderMode.Server },
   { path: ':lang/news', renderMode: RenderMode.Server },
   { path: ':lang/news/:slug', renderMode: RenderMode.Server },

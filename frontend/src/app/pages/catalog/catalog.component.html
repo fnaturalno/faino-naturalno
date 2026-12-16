@@ -265,6 +265,17 @@
             }
           </div>
 
+          @if (!activeFilterCount() && store.filters().sortBy === 'popular' && store.page(); as result) {
+            @let current = store.routePage();
+            <nav class="flex justify-center gap-6 pt-4 text-sm">
+              @if (current > 1) {
+                <a rel="prev" [href]="pageHref(current - 1)">← {{ current - 1 }}</a>
+              }
+              @if (current < result.totalPages) {
+                <a rel="next" [href]="pageHref(current + 1)">{{ current + 1 }} →</a>
+              }
+            </nav>
+          }
           @if (store.hasMore()) {
             <div
               #loadMoreSentinel

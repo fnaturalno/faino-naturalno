@@ -21,6 +21,5 @@ Disallow: /*?*search=
 Disallow: /*?*minPrice=
 Disallow: /*?*maxPrice=
 Disallow: /*?*sortBy=
-Disallow: /*?*page=
 
-Sitemap: https://f-n.fun/sitemap.xml
+Sitemap: https://f-n.fun/sitemap-index.xml
