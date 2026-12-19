@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { setTimeout as wait } from 'node:timers/promises';
 
 const origin = 'https://f-n.fun/';
 const ns = 'http://www.sitemaps.org/schemas/sitemap/0.9';
@@ -71,12 +72,34 @@ function generate(xml) {
   for (const [name, body] of outputs) writeFileSync(file(name), body);
 }
 
+async function fetchSitemap() {
+  const url = 'https://faino-naturalno-production.up.railway.app/sitemap.xml';
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, {
+        signal: AbortSignal.timeout(20000), redirect: 'error',
+      });
+      if (response.status === 200) return await response.text();
+      await response.body?.cancel();
+      const error = new Error(`HTTP ${response.status}`);
+      if (response.status !== 429 && response.status < 500) throw error;
+      error.retryable = true;
+      throw error;
+    } catch (error) {
+      if (!error.retryable && error.name !== 'TimeoutError' && !(error instanceof TypeError)) throw error;
+      console.warn(`[sitemap] ${url} attempt ${attempt}/3: ${error.message}`);
+      if (attempt < 3) await wait(1000 * attempt);
+      else if (process.argv.includes('--public')) throw error;
+    }
+  }
+}
+
 if (!process.argv.includes('--check')) {
-  const response = await fetch('https://faino-naturalno-production.up.railway.app/sitemap.xml', {
-    signal: AbortSignal.timeout(60000), redirect: 'error',
-  });
-  assert.equal(response.status, 200);
-  generate(await response.text());
+  const xml = await fetchSitemap();
+  // Angular copies the tracked public XML files into dist before this script runs.
+  // Keep validation below mandatory for both fresh and bundled sitemaps.
+  if (xml === undefined) console.warn('[sitemap] Railway unavailable. Validating bundled public sitemaps.');
+  else generate(xml);
 }
 
 const seen = new Set();
