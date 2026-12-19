@@ -21,6 +21,7 @@ import { IconComponent } from '../icon/icon.component';
   styleUrl: './navbar.component.css',
 })
 export class NavbarComponent {
+  protected readonly festive = isHolidaySeason(new Date());
   protected readonly cart = inject(CartService);
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
@@ -159,4 +160,13 @@ function sortCategories(categories: CategorySummary[]): CategorySummary[] {
       ...category,
       children: [...(category.children ?? [])].sort((a, b) => a.sortOrder - b.sortOrder),
     }));
+}
+
+function isHolidaySeason(date: Date): boolean {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Kyiv', month: 'numeric', day: 'numeric',
+  }).formatToParts(date);
+  const month = Number(parts.find(part => part.type === 'month')?.value);
+  const day = Number(parts.find(part => part.type === 'day')?.value);
+  return month === 12 || (month === 1 && day <= 14);
 }

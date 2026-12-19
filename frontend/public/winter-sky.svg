@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280">
+  <defs>
+    <path id="arm" d="M0 0V-18M-6-14L0-8 6-14"/>
+    <g id="snow" fill="none" stroke="#42755d" stroke-linecap="round" stroke-width="1.7">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/>
+      <use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/>
+      <use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    </g>
+    <path id="spark" fill="#bc872f" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+  </defs>
+  <g opacity=".38">
+    <use href="#snow" transform="translate(37 56) rotate(12)"/>
+    <use href="#snow" transform="translate(246 185) scale(.7) rotate(-14)"/>
+    <use href="#snow" transform="translate(130 239) scale(.5)"/>
+  </g>
+  <g opacity=".72">
+    <use href="#spark" x="178" y="30"/>
+    <use href="#spark" x="65" y="179"/>
+    <use href="#spark" transform="translate(282 95) scale(.65)"/>
+    <use href="#spark" transform="translate(294 110) scale(.38)"/>
+  </g>
+</svg>

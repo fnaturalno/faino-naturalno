@@ -4,7 +4,7 @@
     >
       <a
         [routerLink]="locale.commands('catalog', product().slug)"
-        class="relative block aspect-square overflow-hidden bg-[var(--kraft-100)] focus-visible:z-10"
+        class="product-photo relative block aspect-square overflow-hidden bg-[var(--kraft-100)] focus-visible:z-10"
         [attr.aria-label]="'productCard.addAria' | transloco: { name: product().name }"
       >
         @if (safeImageUrl(); as imageUrl) {
@@ -56,7 +56,7 @@
           } @else {
             <div class="relative w-full lg:w-auto">
               <div
-                class="flex min-h-11 w-full overflow-hidden rounded-lg border border-[var(--marigold-600)] bg-[var(--marigold-400)] text-sm font-extrabold text-[var(--espresso-900)] transition group-hover:bg-[var(--marigold-500)] lg:min-h-9 lg:w-auto"
+                class="card-buy flex min-h-11 w-full overflow-hidden rounded-lg border border-[var(--marigold-600)] bg-[var(--marigold-400)] text-sm font-extrabold text-[var(--espresso-900)] transition group-hover:bg-[var(--marigold-500)] lg:min-h-9 lg:w-auto"
                 [class.border-[var(--garden-600)]]="status() === 'added'"
                 [class.bg-[var(--garden-500)]]="status() === 'added'"
                 [class.text-white]="status() === 'added'"

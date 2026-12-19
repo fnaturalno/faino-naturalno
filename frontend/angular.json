@@ -42,6 +42,14 @@
             ]
           },
           "configurations": {
+            "preview": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.preview.ts"
+                }
+              ]
+            },
             "production": {
               "fileReplacements": [
                 {
@@ -74,6 +82,10 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
+            "preview": {
+              "buildTarget": "frontend:build:development,preview",
+              "proxyConfig": "proxy.preview.mjs"
+            },
             "production": {
               "buildTarget": "frontend:build:production"
             },

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 36">
+  <path d="M0 0Q120 30 240 0" stroke="#295342" stroke-width="2" fill="none"/>
+  <g id="bulb">
+    <circle cy="10" r="10" fill="#ffcf50" opacity=".22"/>
+    <path d="M-2 0H2V6H-2Z" fill="#294d39"/>
+    <ellipse cy="10" rx="4" ry="6" fill="currentColor" stroke="#764221" stroke-opacity=".3"/>
+    <path d="M-1 8v3" stroke="white" stroke-linecap="round"/>
+  </g>
+  <use href="#bulb" transform="translate(24 5) rotate(14)" color="#bc2637"/>
+  <use href="#bulb" transform="translate(72 12) rotate(8)" color="#ffb714"/>
+  <use href="#bulb" transform="translate(120 15)" color="#24805c"/>
+  <use href="#bulb" transform="translate(168 12) rotate(-8)" color="#bc2637"/>
+  <use href="#bulb" transform="translate(216 5) rotate(-14)" color="#ffb714"/>
+</svg>

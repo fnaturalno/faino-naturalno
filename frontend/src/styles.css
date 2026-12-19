@@ -189,3 +189,139 @@ select:disabled,
     animation-iteration-count: 1 !important;
   }
 }
+
+/* The navbar greeting controls the season for the whole storefront. */
+app-root:has(app-navbar .holiday) {
+  --fir: #194b39;
+  --cranberry: #922332;
+  --holiday-gold: #c59648;
+
+  & :is(app-catalog, app-product) main {
+    background-color: #e9f1e5;
+    background-image: url('/winter-sky.svg'), radial-gradient(#fff 1px, transparent 1.6px),
+      radial-gradient(#426c5421 1.5px, transparent 2px);
+    background-size: 320px 280px, 42px 42px, 64px 64px;
+    background-position: 0 0, 0 0, 15px 20px;
+  }
+
+  & app-product-card article {
+    border-color: #dac090;
+    background: linear-gradient(#fff 60%, #fff8e9);
+    box-shadow: 0 4px 12px #5736080d;
+  }
+
+  & app-product-card article:hover {
+    border-color: var(--holiday-gold);
+    box-shadow: 0 7px 20px #42311222;
+  }
+
+  & .product-photo {
+    border-bottom: 3px solid var(--holiday-gold);
+  }
+
+  & .product-photo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 3%;
+    width: min(24%, 88px);
+    aspect-ratio: 84 / 94;
+    background: url('/bauble.svg') center / contain no-repeat;
+    filter: drop-shadow(0 2px 3px #40130745);
+    pointer-events: none;
+    transform-origin: 58% 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    & .product-photo:hover::after {
+      animation: bauble-swing 850ms ease-in-out;
+    }
+  }
+
+  & app-product-card .fn-eyebrow,
+  & app-product-card article > div > a,
+  & app-product :is(h1, h2),
+  & app-catalog aside h2,
+  & app-cart h1,
+  & #cart-drawer-title {
+    color: var(--fir);
+  }
+
+  & app-product-card strong,
+  & .detail-price {
+    color: var(--cranberry);
+  }
+
+  & .card-buy:not(.text-white) {
+    background: var(--fir);
+    border-color: var(--fir);
+    color: white;
+  }
+
+  & app-product-card article:hover .card-buy:not(.text-white) {
+    background: #24664c;
+  }
+
+  & app-product tr[aria-selected="true"] {
+    background: #e6f0e5;
+    color: var(--fir);
+  }
+
+  & :is(app-catalog aside, app-cart-drawer header, app-cart app-navbar + header, app-product #similar-heading) {
+    border-top: 4px solid transparent;
+    background-image: repeating-linear-gradient(120deg, var(--fir) 0 10px,
+      #fff6da 10px 14px, var(--cranberry) 14px 24px, #fff6da 24px 28px);
+    background-origin: border-box;
+    background-position: top;
+    background-size: 100% 4px;
+    background-repeat: no-repeat;
+  }
+
+  & app-product #similar-heading {
+    padding-top: 12px;
+  }
+}
+
+@keyframes bauble-swing {
+  25% { transform: rotate(9deg); }
+  60% { transform: rotate(-5deg); }
+  85% { transform: rotate(2deg); }
+}
+
+app-root:has(app-navbar .holiday) {
+  & :is(app-catalog, app-product) app-navbar header {
+    padding-bottom: 23px;
+  }
+
+  & :is(app-catalog, app-product) app-navbar header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 24px;
+    background: url('/garland.svg') center top / 160px 24px repeat-x;
+    pointer-events: none;
+  }
+
+  & app-catalog aside {
+    top: 100px;
+  }
+
+  & .product-panel {
+    background-image: url('/winter.svg?v=2');
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 228px auto;
+    padding-bottom: 68px;
+  }
+
+  & app-product-card .product-photo::before {
+    content: '';
+    position: absolute;
+    inset: auto auto 0 0;
+    width: min(68%, 175px);
+    aspect-ratio: 320 / 88;
+    background: url('/winter.svg?v=2') left bottom / contain no-repeat;
+    filter: drop-shadow(0 1px 2px #40261666);
+    pointer-events: none;
+  }
+}
