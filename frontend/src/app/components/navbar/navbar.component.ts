@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { NicholasComponent } from './nicholas.component';
+
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -6,7 +8,7 @@ import { catchError, filter, map, merge, of, switchMap } from 'rxjs';
 
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher.component';
 import { LocaleService } from '../../i18n/locale.service';
-import { CategorySummary } from '../../models/catalog.models';
+import { CatalogProduct, CategorySummary } from '../../models/catalog.models';
 import { initialsOf } from '../../pages/auth/auth.helpers';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
@@ -15,12 +17,13 @@ import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, IconComponent, LanguageSwitcherComponent, TranslocoPipe],
+  imports: [NicholasComponent, RouterLink, IconComponent, LanguageSwitcherComponent, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
 })
 export class NavbarComponent {
+  readonly recommendations = input<readonly CatalogProduct[]>();
   protected readonly festive = isHolidaySeason(new Date());
   protected readonly cart = inject(CartService);
   protected readonly auth = inject(AuthService);

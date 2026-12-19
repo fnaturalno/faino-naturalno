@@ -249,3 +249,7 @@
         </nav>
       }
     </header>
+
+    @if (festive && recommendations(); as products) {
+      <app-nicholas [products]="products" />
+    }

@@ -8,6 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { SnowGustDirective } from './snow-gust.directive';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
@@ -28,7 +29,7 @@ export type ProductCardAddEvent = {
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, TranslocoPipe, ProductStrengthComponent],
+  imports: [SnowGustDirective, RouterLink, TranslocoPipe, ProductStrengthComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block h-full',

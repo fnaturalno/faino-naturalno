@@ -1,0 +1,48 @@
+@if (starfall() && options().length) {
+  <div class="visit stars" aria-hidden="true">
+    @for (star of stars; track $index) {
+      <i [style.--origin]="star.x" [style.--landing]="star.landing"
+         [style.animation-delay.ms]="star.delay"></i>
+    }
+  </div>
+}
+@if (choice(); as item) {
+  <div class="visit" [class.walking]="!speaking()">
+    <svg aria-hidden="true" viewBox="0 0 120 160">
+      <path class="boot" fill="#442735" d="M41 132h16v26H33q-5-10 8-11z"/>
+      <path class="boot second" fill="#442735" d="M62 132h16v15q15 1 11 11H62z"/>
+      <g class="body">
+        <path fill="#28634c" d="M29 68Q-10 106 13 129Q32 141 48 114L38 75 46 61 20 53Z"/>
+        <path fill="#a31832" stroke="#78172a" stroke-width="2" d="M39 72Q20 86 16 138Q55 153 93 138L80 75Z"/>
+        <path stroke="#ffce64" stroke-width="7" fill="none" d="M57 90v52M20 130q36 13 70 0"/>
+        <path stroke="ivory" stroke-width="9" stroke-linecap="round" fill="none" d="M18 138q38 13 75 0"/>
+        <path stroke="#cb3442" stroke-width="20" fill="none" stroke-linecap="round" d="M77 82q9 22 23 9"/>
+        <path stroke="#d59935" stroke-width="5" stroke-linecap="round" fill="none" d="M103 155V52a10 10 0 1 1 10-10q0 7-6 5"/>
+        <circle cx="101" cy="88" r="8" fill="#28634c"/>
+        <path fill="#fff8e8" d="M31 46Q19 59 30 74Q23 94 56 112Q90 99 84 74Q93 58 80 45Z"/>
+        <ellipse cx="58" cy="60" rx="23" ry="19" fill="#ffd1a1"/>
+        <path stroke="#46251c" stroke-linecap="round" stroke-width="4" d="M49 58v1m19-1v1"/>
+        <path fill="#993636" d="M50 71q8 15 17 0"/>
+        <path fill="white" d="M58 67Q45 62 37 75Q51 78 58 71Q67 78 79 75Q68 62 58 67"/>
+        <ellipse cx="58" cy="66" rx="6" ry="4" fill="#ec9075"/>
+        <path fill="#b71d37" stroke="#ffd268" stroke-width="4" d="M30 46L27 25 56 4 85 25 82 46Q56 39 30 46Z"/>
+        <path stroke="#ffdf81" stroke-width="5" d="M56 15v23M47 24h18"/>
+        <path stroke="#fff8e8" stroke-width="8" stroke-linecap="round" fill="none" d="M30 46Q56 39 82 46"/>
+        <g class="arm">
+          <path stroke="#ce3342" stroke-width="18" stroke-linecap="round" d="M36 86l-13 24"/>
+          <circle cx="21" cy="115" r="9" fill="#28634c"/>
+          <path stroke="ivory" stroke-width="8" d="M15 102l18 9"/>
+        </g>
+      </g>
+    </svg>
+    <div aria-live="polite">
+      @if (speaking()) {
+        <div class="bubble">
+          <button type="button" [attr.aria-label]="'common.close' | transloco" (click)="choice.set(null)">×</button>
+          {{ greeting() | transloco }}
+          <a [routerLink]="locale.commands('catalog', item.slug)" (click)="choice.set(null)">{{ item.name }}</a>
+        </div>
+      }
+    </div>
+  </div>
+}

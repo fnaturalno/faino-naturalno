@@ -1,4 +1,26 @@
 {
+  "nicholasGreetings": {
+    "0": "Feeling chilly? How about a little treat?",
+    "1": "Hello! Look what caught my eye.",
+    "2": "Guess what’s hiding in my mitten!",
+    "3": "Want a peek inside my sack?",
+    "4": "Need a little something for under the tree?",
+    "5": "Here’s what I’d bring to the holiday table.",
+    "6": "Fancy trying something new?",
+    "7": "Snow outside, and look what’s in the kitchen!",
+    "8": "Here’s a little holiday tip for you.",
+    "9": "One more thing for the Christmas basket?",
+    "10": "While you’re here, see what I found!",
+    "11": "Curious what I’d pick for myself?",
+    "12": "Shh, the little ones are asleep… Look!",
+    "13": "Let’s make a holiday list! Shall we start here?",
+    "14": "Guess what I braved the blizzard for!",
+    "15": "Here’s a surprise from my sleigh!",
+    "16": "How about a little treat for someone you love?",
+    "17": "I’ll sing a carol, you pick a treat. How about this?",
+    "18": "I’ve got my eye on this one. What do you think?",
+    "19": "I’ll show you this one instead of hiding it under your pillow!"
+  },
   "holidayGreeting": "Merry Christmas and Happy New Year!",
   "brand": "Fayno Naturalno",
   "seo": {
